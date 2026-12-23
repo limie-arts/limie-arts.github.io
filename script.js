@@ -27,8 +27,8 @@
     'FULLBODY': std('fullbody', [[40, 46], [60, 70], [90, 104]]),
     'REF. SHEET': [['All up to you!', 'ref-open'], ['Symmetrical Fullbody + Clothes', 'ref-symmetrical', 100, 110], ['Fullbody + Clothes + Close-ups', 'ref-closeups', 140, 162], ['Fullbody + Clothes + Headshot + Outfits', 'ref-headshot-outfits', 160, 185], ['Fullbody + Back + Clothes + Close-ups', 'ref-back-closeups', 170, 194]],
     'CUSTOM': [
-      ['On Personal Base', ['custom-personal-base', 'custom-personal-base-2', 'custom-personal-base-3', 'custom-personal-base-4'], 40, 46, 'From '],
-      ['By Hand / Desc.', ['custom-by-hand', 'custom-by-hand-2', 'custom-by-hand-3', 'custom-by-hand-4'], 70, 81, 'From ']
+      ['On Personal Base', ['custom-personal-base', 'custom-personal-base-2', 'custom-personal-base-3', 'custom-personal-base-4'], 45, 49, 'From '],
+      ['By Hand / Desc.', ['custom-by-hand', 'custom-by-hand-2', 'custom-by-hand-3', 'custom-by-hand-4'], 80, 91, 'From ']
     ],
     'OTHER': [['Chibi Bean', 'other-chibi-bean', 20, 23], ['Flat Chibi', 'other-flat-chibi', 30, 35], ['Shaded Chibi', 'other-shaded-chibi', 40, 46], ['Comics', 'other-comics', 100, 108, 'From '], ['Experimental', 'other-experimental']]
   };
