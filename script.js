@@ -1,186 +1,78 @@
-/* ════════════════════════════════
-   LIMIE.ARTS — script.js
-════════════════════════════════ */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// ── Nav scroll + mobile toggle ──
-const nav       = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks  = document.getElementById('navLinks');
+  /* broken-image fallback (CSS styles .nf) */
+  addEventListener('error', e => e.target.tagName === 'IMG' && e.target.classList.add('nf'), true);
+  addEventListener('load', () => $$('img').forEach(i => i.complete && !i.naturalWidth && i.classList.add('nf')));
 
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 10);
-}, { passive: true });
+  /* menu */
+  const menu = $('#menu'), mb = $('#menuBtn');
+  const setMenu = o => { menu.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); };
+  mb.onclick = () => setMenu(!menu.classList.contains('open'));
+  $$('#menu a').forEach(a => a.onclick = () => setMenu(false));
+  $('#logo').onclick = e => { e.preventDefault(); setMenu(false); scrollTo({ top: 0, behavior: 'smooth' }); };
 
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.classList.toggle('open', open);
-  navToggle.setAttribute('aria-expanded', String(open));
-});
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  });
-});
+  /* toast */
+  const toast = $('#toast'); let tt;
+  const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 3200); };
+  $('#merch').onclick = () => say('Physical merch & goodies are in the works! Follow Instagram for updates 💚');
 
-// ── Nav active highlight on scroll ──
-document.querySelectorAll('section[id]').forEach(s => {
-  new IntersectionObserver(entries => {
-    entries.forEach(x => {
-      if (x.isIntersecting)
-        document.querySelectorAll('.nav-links a').forEach(a =>
-          a.classList.toggle('active', a.getAttribute('href') === '#' + x.target.id));
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' }).observe(s);
-});
+  /* commission data: [title, thumbnail slug, EUR, USD, prefix, suffix] -> assets/comm/<slug>.png */
+  const S = ['Sketchy Colored', 'Flat Color', 'Shaded'], sl = ['sketchy', 'flat', 'shaded'];
+  const std = (k, p) => S.map((t, i) => [t, `${k}-${sl[i]}`, ...p[i]]);
+  const D = {
+    'ICON': std('icon', [[20, 23], [40, 46], [50, 58]]),
+    'BUST': std('bust', [[25, 29], [45, 52], [55, 64]]),
+    'HIPS UP': std('hipsup', [[35, 40], [55, 64], [70, 81]]),
+    'FULLBODY': std('fullbody', [[40, 46], [60, 70], [90, 104]]),
+    'REF. SHEET': [['All up to you!', 'ref-open'], ['Symmetrical Fullbody + Clothes', 'ref-symmetrical', 100, 110], ['Fullbody + Clothes + Close-ups', 'ref-closeups', 140, 162], ['Fullbody + Clothes + Headshot + Outfits', 'ref-headshot-outfits', 160, 185], ['Fullbody + Back + Clothes + Close-ups', 'ref-back-closeups', 170, 194]],
+    'CUSTOM': [['On Personal Base', 'custom-personal-base', 40, 46, 'From '], ['By Hand / Desc.', 'custom-by-hand', 70, 81, 'From ']],
+    'OTHER': [['Chibi Bean', 'other-chibi-bean', 20, 23], ['Flat Chibi', 'other-flat-chibi', 30, 35], ['Shaded Chibi', 'other-shaded-chibi', 40, 46], ['Jelli Custom on Base', 'other-jelli-base', 45, 50], ['Jelli Custom by Hand', 'other-jelli-hand', 80, 88, '', '+']]
+  };
+  let cur = 'eur', tab = 'ICON';
+  const price = c => c[2] ? (c[4] || '') + (cur === 'eur' ? c[2] + '€' : '$' + c[3]) + (c[5] || '') : 'Open to discuss';
 
-// ── Currency toggle ──
-function setCur(c, btn) {
-  document.querySelectorAll('.cb').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
-  document.querySelectorAll('.price[data-eur]').forEach(el => {
-    const v = c === 'eur' ? el.dataset.eur : el.dataset.usd;
-    const s = c === 'eur' ? '€' : '$';
-    el.innerHTML = v + '<span class="s">' + s + '</span>';
-  });
-}
+  const car = $('#car'), next = $('#next'), tabs = $('#tabs');
+  tabs.innerHTML = Object.keys(D).map(k => `<button type="button" role="tab">${k}</button>`).join('');
+  const arrow = () => next.hidden = car.scrollWidth <= car.clientWidth + 4;
 
-// ── Commission tabs ──
-function showTab(id, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('on'));
-  document.querySelectorAll('.comm-tab').forEach(b => b.classList.remove('on'));
-  const panel = document.getElementById('tp-' + id);
-  if (panel) panel.classList.add('on');
-  btn.classList.add('on');
-  // re-init carousels on tab switch
-  if (id === 'refs' || id === 'customs' || id === 'jellis') {
-    setTimeout(() => initCarousel(id), 50);
+  function render() {
+    car.innerHTML = D[tab].map((c, i) => `<article class="card" data-i="${i}" tabindex="0" role="button" aria-label="${c[0]}"><div class="th"><img src="assets/comm/${c[1]}.png" alt="${c[0]}" loading="lazy"></div><h3>${c[0]}</h3><p class="pr">${price(c)}</p></article>`).join('');
+    car.scrollTo({ left: 0 });
+    $$('button', tabs).forEach(b => { const on = b.textContent === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    arrow();
   }
-}
-
-// ── Lightbox ──
-function openLb(title, price, el) {
-  document.getElementById('lb-t').textContent = title;
-  const eur = document.querySelector('.cb.on') && document.querySelector('.cb.on').textContent.includes('EUR');
-  if (price === 'Open to discuss') {
-    document.getElementById('lb-p').textContent = 'Open to discuss 💬';
-  } else {
-    const v = parseFloat(price);
-    if (!isNaN(v)) {
-      document.getElementById('lb-p').textContent = eur ? v + '€' : Math.round(v * 1.1) + '$';
-    } else {
-      document.getElementById('lb-p').textContent = price || '';
-    }
+  function prices() {
+    $$('.card .pr').forEach((p, i) => p.textContent = price(D[tab][i]));
+    $$('[data-eur]').forEach(e => e.textContent = cur === 'eur' ? e.dataset.eur : e.dataset.usd);
+    $$('#cur button').forEach(b => b.classList.toggle('on', b.dataset.c === cur));
   }
-
-  const wrap = document.getElementById('lb-img');
-  wrap.innerHTML = '';
-
-  const srcImg = el && el.querySelector && el.querySelector('img');
-  if (srcImg && srcImg.complete && srcImg.naturalWidth > 0) {
-    const img = document.createElement('img');
-    img.src = srcImg.src; img.alt = title; img.loading = 'lazy';
-    wrap.appendChild(img);
-  } else {
-    const ph = el && el.querySelector && el.querySelector('.art-ph');
-    if (ph) {
-      const c = ph.cloneNode(true);
-      c.style.cssText = 'width:100%;min-height:220px;cursor:default;';
-      wrap.appendChild(c);
-    } else wrap.textContent = '🖼️';
-  }
-
-  document.getElementById('lb').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLb(e) {
-  const lb = document.getElementById('lb');
-  if (e && e.target !== lb && !e.target.classList.contains('lb-x')) return;
-  lb.classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && document.getElementById('lb').classList.contains('open'))
-    closeLb({ target: document.getElementById('lb') });
-});
-
-// ── Carousel ──
-const carousels = {};
-function initCarousel(id) {
-  const track = document.getElementById('car-' + id);
-  if (!track) return;
-  const items = track.querySelectorAll('.car-item');
-  const dotsWrap = document.getElementById('dots-' + id);
-  if (!dotsWrap) return;
-  dotsWrap.innerHTML = '';
-  const getVisible = () => {
-    const w = track.parentElement.parentElement.offsetWidth;
-    if (w < 420) return 1; if (w < 700) return 2; return 3;
+  tabs.onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.textContent; render(); } };
+  $('#cur').onclick = e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; prices(); } };
+  next.onclick = () => {
+    const end = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4;
+    car.scrollBy({ left: end ? -car.scrollWidth : $('.card', car).offsetWidth + 12, behavior: 'smooth' });
   };
-  const totalDots = () => Math.ceil(items.length / getVisible());
-  let cur = 0;
-  const buildDots = () => {
-    dotsWrap.innerHTML = '';
-    for (let i = 0; i < totalDots(); i++) {
-      const d = document.createElement('button');
-      d.className = 'car-dot' + (i === cur ? ' on' : '');
-      d.onclick = () => goTo(i);
-      dotsWrap.appendChild(d);
-    }
-  };
-  const goTo = (idx) => {
-    cur = Math.max(0, Math.min(idx, totalDots() - 1));
-    const itemW = items[0].offsetWidth + 16;
-    track.scrollTo({ left: cur * getVisible() * itemW, behavior: 'smooth' });
-    buildDots();
-  };
-  track.addEventListener('scroll', () => {
-    const itemW = items[0].offsetWidth + 16;
-    cur = Math.round(track.scrollLeft / (getVisible() * itemW));
-    buildDots();
-  }, { passive: true });
-  carousels[id] = goTo;
-  buildDots();
-}
-function carMove(id, dir) {
-  if (!carousels[id]) return;
-  const track = document.getElementById('car-' + id);
-  const items = track.querySelectorAll('.car-item');
-  const getVisible = () => {
-    const w = track.parentElement.parentElement.offsetWidth;
-    if (w < 420) return 1; if (w < 700) return 2; return 3;
-  };
-  const dotsWrap = document.getElementById('dots-' + id);
-  let cur = [...dotsWrap.querySelectorAll('.car-dot')].findIndex(d => d.classList.contains('on'));
-  carousels[id](cur + dir);
-}
+  addEventListener('resize', arrow);
 
-// ── Init carousels on load ──
-window.addEventListener('DOMContentLoaded', () => {
-  initCarousel('refs');
-  initCarousel('customs');
-  initCarousel('jellis');
-});
+  /* lightbox + lore modal */
+  const lb = $('#lb'), lore = $('#lore');
+  const closeAll = () => [lb, lore].forEach(m => m.classList.remove('open'));
+  const openCard = c => {
+    $('#lbImg').classList.remove('nf'); $('#lbImg').src = `assets/comm/${c[1]}.png`; $('#lbImg').alt = c[0];
+    $('#lbT').textContent = c[0]; $('#lbP').textContent = price(c); lb.classList.add('open');
+  };
+  car.onclick = e => { const c = e.target.closest('.card'); if (c) openCard(D[tab][c.dataset.i]); };
+  car.onkeydown = e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(D[tab][c.dataset.i]); } };
+  $('#more').onclick = () => lore.classList.add('open');
+  $('.gohow').onclick = closeAll;
+  [lb, lore].forEach(m => m.onclick = e => { if (e.target === m || e.target.closest('.x')) closeAll(); });
+  addEventListener('keydown', e => e.key === 'Escape' && (closeAll(), setMenu(false)));
 
-// ── Scroll-reveal ──
-const revealEls = document.querySelectorAll(
-  '.social-card, .pc, .will-panel, .gc, .tos-item, .trait, .spc, .addons-strip, .jelli-comm-intro'
-);
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity  = '1';
-        entry.target.style.transform = entry.target.style.transform.replace('translateY(22px)', 'translateY(0)');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.07 });
-  revealEls.forEach((el, i) => {
-    el.style.opacity   = '0';
-    el.style.transform = (el.style.transform || '') + ' translateY(22px)';
-    el.style.transition = `opacity .5s ease ${(i % 5) * 60}ms, transform .5s ease ${(i % 5) * 60}ms`;
-    io.observe(el);
+  /* T.O.S. accordions */
+  $$('.ab').forEach(b => b.onclick = () => {
+    const o = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', o);
   });
-}
+
+  render();
+})();
