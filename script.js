@@ -15,7 +15,7 @@
   /* toast */
   const toast = $('#toast'); let tt;
   const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 3200); };
-  $('#merch').onclick = () => say('Physical merch & goodies are in the works! Follow Instagram for updates 💚');
+  $('#merch').onclick = () => say('Physical merch & goodies are in the works! Follow Instagram or Patreon for updates 💚');
 
   /* commission data: [title, thumbnail slug (or array of slugs), EUR, USD, prefix, suffix] -> assets/comm/<slug>.png */
   const S = ['Sketchy Colored', 'Flat Color', 'Shaded'], sl = ['sketchy', 'flat', 'shaded'];
