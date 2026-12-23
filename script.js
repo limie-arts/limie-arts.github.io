@@ -27,7 +27,7 @@
     'FULLBODY': std('fullbody', [[40, 46], [60, 70], [90, 104]]),
     'REF. SHEET': [['All up to you!', 'ref-open'], ['Symmetrical Fullbody + Clothes', 'ref-symmetrical', 100, 110], ['Fullbody + Clothes + Close-ups', 'ref-closeups', 140, 162], ['Fullbody + Clothes + Headshot + Outfits', 'ref-headshot-outfits', 160, 185], ['Fullbody + Back + Clothes + Close-ups', 'ref-back-closeups', 170, 194]],
     'CUSTOM': [['On Personal Base', 'custom-personal-base', 40, 46, 'From '], ['By Hand / Desc.', 'custom-by-hand', 70, 81, 'From ']],
-    'OTHER': [['Chibi Bean', 'other-chibi-bean', 20, 23], ['Flat Chibi', 'other-flat-chibi', 30, 35], ['Shaded Chibi', 'other-shaded-chibi', 40, 46], ['Jelli Custom on Base', 'other-jelli-base', 45, 50], ['Jelli Custom by Hand', 'other-jelli-hand', 80, 88, '', '+']]
+    'OTHER': [['Chibi Bean', 'other-chibi-bean', 20, 23], ['Flat Chibi', 'other-flat-chibi', 30, 35], ['Shaded Chibi', 'other-shaded-chibi', 40, 46], ['Comics', 'other-comics', 100, 108, '', '+'], ['Experimantal', 'other-experimental', 60, 70, '', '+']]
   };
   let cur = 'eur', tab = 'ICON';
   const price = c => c[2] ? (c[4] || '') + (cur === 'eur' ? c[2] + '€' : '$' + c[3]) + (c[5] || '') : 'Open to discuss';
