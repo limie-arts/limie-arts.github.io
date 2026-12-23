@@ -11,7 +11,7 @@ img.nf{visibility:hidden;min-height:110px}
 section{position:relative;scroll-margin-top:64px}
 
 /* header + menu */
-.top{position:sticky;top:0;z-index:50;height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.top{position:sticky;top:0;z-index:50;height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .logo{font:400 28px 'Titan One',cursive;text-decoration:none;color:#000}
 .menu-btn{width:50px;height:46px;border-radius:12px;background:#000;border:0;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer}
 .menu-btn span{width:20px;height:2.5px;border-radius:2px;background:#fff;transition:.25s}
@@ -141,39 +141,32 @@ footer h2{font-size:36px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* PNG shapes exported from Figma (assets/shapes/). Layers: backgrounds 0 < shapes 1 < text/cards 2 < mascot 3.
-   Sections have no z-index of their own, so a divider can straddle a seam and still paint above both backgrounds. */
+/* PNG shapes exported from Figma (assets/shapes/) */
 .shape-divider,.shape-blob{position:absolute;left:0;width:100%;max-width:none;height:auto;display:block;background:none;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;z-index:1}
 .shape-divider.nf,.shape-blob.nf{min-height:0}
-/* each divider sits at the top of the lower section, centred on the seam; nudge with --shift (e.g. -40% or -60%) */
-.shape-divider{top:0;transform:translateY(var(--shift,-50%))}
-.hero-blob{left:auto;right:0;top:0;width:62%}
-.jellies-blobs{bottom:var(--blobs-bottom,70px)}
+.shape-divider{top:0;transform:translate(var(--shift-x,0px),var(--shift,-50%)) scale(var(--scale,1));transform-origin:center center}
+.hero-blob{left:auto;right:0;top:0;width:62%;transform:translate(0px,0px) scale(1);transform-origin:top right}
+.jellies-blobs{bottom:var(--blobs-bottom,70px);transform:translate(0px,0px) scale(1)}
+#socials .shape-divider     { --scale: 1; --shift: -50%; --shift-x: 0px; }
+#commissions .shape-divider { --scale: 1; --shift: -50%; --shift-x: 0px; }
+#jellies .shape-divider     { --scale: 1; --shift: -50%; --shift-x: 0px; }
+#tos .shape-divider         { --scale: 1; --shift: -50%; --shift-x: 0px; }
 section>:not(.shape-divider):not(.shape-blob):not(.mascot){position:relative;z-index:2}
-
-/* Jemné oddělení lepivé horní lišty při scrollování */
-.top {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-}
 
 /* Linktree vzhled na PC a tabletech */
 @media (min-width: 500px) {
   body {
-    /* Tmavší lesní přechod sladěný s tvou paletou */
     background: radial-gradient(circle at top, #3d5a3b 0%, #243625 55%, #182519 100%);
     background-attachment: fixed;
   }
-
   .app {
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 60px rgba(0,0,0,.45);
+    border-left: 1px solid rgba(255,255,255,.08);
+    border-right: 1px solid rgba(255,255,255,.08);
   }
-
-  /* Tenký posuvník pro ovládání karet myší na PC */
   .car {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.55) transparent;
+    scrollbar-color: rgba(255,255,255,.55) transparent;
     padding-bottom: 6px;
   }
   .car::-webkit-scrollbar {
@@ -181,28 +174,10 @@ section>:not(.shape-divider):not(.shape-blob):not(.mascot){position:relative;z-i
     height: 6px;
   }
   .car::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255,255,255,.55);
     border-radius: 99px;
   }
   .arrow {
     bottom: 6px;
   }
 }
-
-/* Snadné zvětšování a posouvání jednotlivých tvarů */
-.shape-divider {
-  transform: translate(var(--shift-x, 0px), var(--shift, -50%)) scale(var(--scale, 1));
-  transform-origin: center center;
-}
-
-/* Tady si můžeš doladit každou vlnu a blob zvlášť: */
-.hero-blob {
-  width: 62%; /* zvětšit např. na 72% */
-  transform: translate(0px, 0px) scale(1);
-  transform-origin: top right;
-}
-#socials .shape-divider     { --scale: 1; --shift: -50%; --shift-x: 0px; }
-#commissions .shape-divider { --scale: 1; --shift: -50%; --shift-x: 0px; }
-#jellies .shape-divider     { --scale: 1; --shift: -50%; --shift-x: 0px; }
-.jellies-blobs              { --blobs-bottom: 70px; transform: translate(0px, 0px) scale(1); }
-#tos .shape-divider         { --scale: 1; --shift: -50%; --shift-x: 0px; }
