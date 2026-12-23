@@ -55,18 +55,16 @@
   };
   addEventListener('resize', arrow);
 
-  /* lightbox + lore modal */
-  const lb = $('#lb'), lore = $('#lore');
-  const closeAll = () => [lb, lore].forEach(m => m.classList.remove('open'));
+  /* lightbox */
+  const lb = $('#lb');
+  const closeAll = () => lb.classList.remove('open');
   const openCard = c => {
     $('#lbImg').classList.remove('nf'); $('#lbImg').src = `assets/comm/${c[1]}.png`; $('#lbImg').alt = c[0];
     $('#lbT').textContent = c[0]; $('#lbP').textContent = price(c); lb.classList.add('open');
   };
   car.onclick = e => { const c = e.target.closest('.card'); if (c) openCard(D[tab][c.dataset.i]); };
   car.onkeydown = e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(D[tab][c.dataset.i]); } };
-  $('#more').onclick = () => lore.classList.add('open');
-  $('.gohow').onclick = closeAll;
-  [lb, lore].forEach(m => m.onclick = e => { if (e.target === m || e.target.closest('.x')) closeAll(); });
+  lb.onclick = e => { if (e.target === lb || e.target.closest('.x')) closeAll(); };
   addEventListener('keydown', e => e.key === 'Escape' && (closeAll(), setMenu(false)));
 
   /* T.O.S. accordions */
