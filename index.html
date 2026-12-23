@@ -162,7 +162,16 @@
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork preview">
-  <figure><button class="x" type="button" aria-label="Close">&times;</button><img onerror="this.classList.add('nf')" id="lbImg" alt=""><figcaption><b id="lbT"></b><span id="lbP"></span></figcaption></figure>
+  <figure>
+    <button class="x" type="button" aria-label="Close">&times;</button>
+    <div class="lb-stage">
+      <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous example" hidden>&#9664;</button>
+      <img onerror="this.classList.add('nf')" id="lbImg" alt="">
+      <button class="lb-nav next" id="lbNext" type="button" aria-label="Next example" hidden>&#9654;</button>
+    </div>
+    <div class="lb-thumbs" id="lbThumbs" hidden></div>
+    <figcaption><b id="lbT"></b><span id="lbP"></span></figcaption>
+  </figure>
 </div>
 <div class="lb" id="lore" role="dialog" aria-modal="true" aria-label="More about Jellies">
   <figure class="pop"><button class="x" type="button" aria-label="Close">&times;</button>
