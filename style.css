@@ -146,7 +146,7 @@ footer h2{font-size:36px}
 .shape-divider.nf,.shape-blob.nf{min-height:0}
 .shape-divider{top:0;transform:translate(var(--shift-x,0px),var(--shift,-50%)) scale(var(--scale,1));transform-origin:center center}
 .hero-blob{left:auto;right:0;top:0;width:109%;transform:translate(0px,0px) scale(1);transform-origin:top right}
-.jellies-blobs{bottom:var(--blobs-bottom,70px);transform:translate(0px,0px) scale(1)}
+.jellies-blobs{bottom:var(--blobs-bottom,70px);transform:translate(50px,-19px) scale(1)}
 #socials .shape-divider     { --scale: 1.1; --shift: -41%; --shift-x: 0px; }
 #commissions .shape-divider { --scale: 1.08; --shift: -36%; --shift-x: 0px; }
 #jellies .shape-divider     { --scale: 1.08; --shift: -37%; --shift-x: 0px; }
